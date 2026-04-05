@@ -1,0 +1,70 @@
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.env
+.venv
+env/
+venv/
+ENV/
+
+# ── Data (large; use download script) ─────────────────────────────────────
+data/raw/
+data/processed/
+
+# ── Outputs ───────────────────────────────────────────────────────────────
+outputs/checkpoints/
+outputs/logs/
+outputs/results/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+notebooks/figures/*.png
+notebooks/figures/*.pdf
+
+# ── Testing & Coverage ────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── MyPy ──────────────────────────────────────────────────────────────────
+.mypy_cache/
+
+# ── Ruff ──────────────────────────────────────────────────────────────────
+.ruff_cache/
+
+# ── HuggingFace cache ─────────────────────────────────────────────────────
+.cache/
+
+# ── Weights & Biases ──────────────────────────────────────────────────────
+wandb/
+
+# ── Hydra outputs ─────────────────────────────────────────────────────────
+outputs/
+multirun/
+.hydra/
+
+# ── IDEs ──────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Secrets ───────────────────────────────────────────────────────────────
+.env
+.env.*
+secrets.yaml
+*.key

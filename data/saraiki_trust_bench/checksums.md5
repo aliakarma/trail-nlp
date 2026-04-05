@@ -1,0 +1,9 @@
+67f87195753d15658cb37253041b2478  mt/dev.jsonl
+27e91c53a81eecbe95e7ef4458a28c3a  mt/test.jsonl
+8ae1e543dec425c57f4cf2ea32e1e056  mt/train.jsonl
+de9d7f537495324ac176989c93a4cb47  qa/dev.jsonl
+779419e91d5cd98bbc3de8f0131a51be  qa/test.jsonl
+0050f0ca5afc5237183072f3911ead6c  qa/train.jsonl
+caaa7d53fe39602af90807a235418df4  sentiment/dev.jsonl
+fc686f7778151f4e5a96aa358c458069  sentiment/test.jsonl
+bd7e3d48ce714c467796cc83f9da97d4  sentiment/train.jsonl

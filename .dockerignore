@@ -1,0 +1,42 @@
+# Git
+.git/
+.gitignore
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+coverage.xml
+
+# Data (mounted at runtime or downloaded inside container)
+data/raw/
+data/processed/
+
+# Outputs
+outputs/checkpoints/
+outputs/logs/
+outputs/results/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# W&B
+wandb/
+
+# Secrets
+.env
+.env.*
+secrets.yaml

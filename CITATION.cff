@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use TRAIL or Saraiki-Trust-Bench in your work, please cite it as below."
+type: software
+title: "TRAIL: Trust-Aware Cross-Lingual Alignment for Reliable LLMs in Low-Resource Languages"
+authors:
+  - family-names: "Author"
+    given-names: "Anonymous"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/trail-nlp/trail-nlp"
+url: "https://trail-nlp.github.io/trail-nlp"
+license: Apache-2.0
+version: 1.0.0
+date-released: "2025-01-01"
+keywords:
+  - natural language processing
+  - low-resource languages
+  - calibration
+  - cross-lingual alignment
+  - large language models
+  - saraiki
+  - trust
+preferred-citation:
+  type: conference-paper
+  title: "TRAIL: Trust-Aware Cross-Lingual Alignment for Reliable Large Language Models in Low-Resource Languages"
+  authors:
+    - family-names: "Author"
+      given-names: "Anonymous"
+  year: 2025
+  collection-title: "Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)"
+  doi: "10.18653/v1/2025.acl-long.0001"

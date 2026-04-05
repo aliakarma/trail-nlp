@@ -1,0 +1,18 @@
+# Lambda hyperparameter grid search (Section 7.3 of paper)
+# Run with: python scripts/train.py --config-name trail_xlmr_saraiki
+#           --multirun loss.lambda_align=0.1,0.5,1.0,2.0
+#                      loss.lambda_calib=0.1,0.5,1.0,2.0
+#                      loss.lambda_ent=0.1,0.5,1.0,2.0
+
+defaults:
+  - experiments/trail_xlmr_saraiki
+  - _self_
+
+hydra:
+  mode: MULTIRUN
+  sweeper:
+    params:
+      loss.lambda_align: 0.1, 0.5, 1.0, 2.0
+      loss.lambda_calib: 0.1, 0.5, 1.0, 2.0
+      loss.lambda_ent: 0.1, 0.5, 1.0, 2.0
+      seed: 42

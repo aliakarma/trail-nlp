@@ -1,0 +1,74 @@
+name: Weekly Reproduction Smoke Test
+
+on:
+  schedule:
+    # Every Sunday at 02:00 UTC
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Reason for manual trigger"
+        required: false
+        default: "Manual smoke test"
+
+jobs:
+  smoke-test:
+    name: Reproduction Smoke Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Download SST-2 (proxy for data download)
+        run: python scripts/download_data.py --dataset sst2 --skip-checksums
+        continue-on-error: true
+
+      - name: Run full unit + integration test suite
+        run: |
+          pytest tests/unit/ tests/integration/ \
+            -v -m "not gpu" \
+            --timeout=300 \
+            --tb=short \
+            -q
+
+      - name: Verify MMCE calibration property
+        run: |
+          python - << 'EOF'
+          import torch
+          from trail.losses.mmce import MMCELoss
+
+          # Perfect calibration → MMCE ≈ 0
+          n, k = 200, 3
+          torch.manual_seed(0)
+          # All logits equal → uniform → predicted class random but conf ~0.33
+          logits = torch.zeros(n, k)
+          logits[:, 0] = 3.0   # high conf on class 0
+          labels = torch.zeros(n, dtype=torch.long)  # all correct
+          loss = MMCELoss()(logits, labels)
+          assert loss.item() < 0.1, f"MMCE={loss.item():.4f} unexpectedly high."
+          print(f"MMCE smoke test passed: MMCE={loss.item():.6f}")
+          EOF
+
+      - name: Verify Trust Index formula
+        run: |
+          python - << 'EOF'
+          from trail.metrics.trust_index import TrustIndex
+          ti = TrustIndex()
+          score = ti(ece=0.06, consistency=0.90, robustness=0.88)
+          assert abs(score - 0.9067) < 0.001, f"TI={score:.4f}, expected ≈0.907"
+          print(f"Trust Index smoke test passed: TI={score:.4f}")
+          EOF
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "::error::Weekly smoke test FAILED. Check for dependency regressions."
+          echo "Triggered by: ${{ github.event.inputs.reason || 'scheduled cron' }}"

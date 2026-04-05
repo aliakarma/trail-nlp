@@ -1,0 +1,79 @@
+site_name: TRAIL NLP
+site_description: "Trust-Aware Cross-Lingual Alignment for Reliable LLMs in Low-Resource Languages"
+site_url: https://trail-nlp.github.io/trail-nlp
+repo_url: https://github.com/trail-nlp/trail-nlp
+repo_name: trail-nlp/trail-nlp
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+    - search.highlight
+    - search.suggest
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: true
+            show_bases: true
+            heading_level: 3
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.arithmatex:
+      generic: true
+  - attr_list
+  - md_in_html
+  - tables
+
+extra_javascript:
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Quick Start: quickstart.md
+  - Methodology: methodology.md
+  - Datasets: datasets.md
+  - Experiments: experiments.md
+  - API Reference:
+      - Losses: api/losses.md
+      - Metrics: api/metrics.md
+      - Inference: api/inference.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/trail-nlp/trail-nlp
+    - icon: fontawesome/solid/paper-plane
+      link: https://arxiv.org/abs/2501.00001

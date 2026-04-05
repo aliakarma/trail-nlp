@@ -1,0 +1,16 @@
+# TRAIL (full) — XLM-R — Saraiki  (corresponds to Table 1, row 3)
+defaults:
+  - base/xlmr_base
+  - _self_
+
+experiment_name: trail_xlmr_saraiki
+
+data:
+  language: saraiki
+  task: all
+
+loss:
+  lambda_task: 1.0
+  lambda_align: 1.0
+  lambda_calib: 1.0
+  lambda_ent: 1.0

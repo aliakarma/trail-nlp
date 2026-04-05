@@ -1,0 +1,35 @@
+# ============================================================
+# Base configuration for LLaMA-7B + LoRA experiments
+# Extends xlmr_base.yaml with LoRA-specific overrides.
+# ============================================================
+
+defaults:
+  - base/xlmr_base
+  - _self_
+
+model:
+  name: llama_lora
+  pretrained_checkpoint: "meta-llama/Llama-2-7b-hf"
+  # LoRA adapter settings
+  lora_r: 16
+  lora_alpha: 16
+  lora_dropout: 0.05
+  lora_target_modules: ["q_proj", "v_proj"]
+  lora_bias: none
+  # Representation extraction
+  alignment_layer: -1
+  pooling: mean_last        # mean-pool over last transformer layer tokens
+  num_labels: 2
+
+training:
+  batch_size: 4
+  grad_accum_steps: 8       # effective batch size = 32
+  learning_rate: 2.0e-5
+  fp16: false
+  bf16: true                # bfloat16 for LLaMA stability
+  max_seq_length: 512
+  gradient_checkpointing: true
+
+hardware:
+  num_gpus: 4
+  distributed_strategy: ddp

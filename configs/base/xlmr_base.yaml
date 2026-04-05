@@ -1,0 +1,76 @@
+# ============================================================
+# Base configuration for XLM-RoBERTa experiments
+# All experiment configs should extend this via Hydra defaults.
+# ============================================================
+
+model:
+  name: xlmr
+  pretrained_checkpoint: "FacebookAI/xlm-roberta-base"
+  num_labels: 2          # override per-task: 2 (sentiment), 3 (NLI), span (QA)
+  alignment_layer: -1    # -1 = final encoder layer; 0 = embedding layer
+  pooling: cls           # 'cls' | 'mean' | 'max'
+  hidden_dropout_prob: 0.1
+  classifier_dropout: 0.1
+
+training:
+  epochs: 5
+  batch_size: 16
+  grad_accum_steps: 2       # effective batch size = 32
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.1
+  lr_scheduler: cosine      # 'cosine' | 'linear' | 'constant'
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  fp16: true
+  bf16: false
+  dataloader_num_workers: 4
+  pin_memory: true
+
+loss:
+  lambda_task: 1.0
+  lambda_align: 1.0
+  lambda_calib: 1.0
+  lambda_ent: 1.0
+  mmce_kernel: laplace    # 'laplace' | 'rbf'
+  mmce_sigma: 0.4
+
+data:
+  language: saraiki
+  task: all               # 'qa' | 'sentiment' | 'mt' | 'all'
+  max_seq_length: 256
+  max_answer_length: 64   # QA only
+  return_parallel: true   # return English parallel inputs for alignment loss
+  return_noisy: true       # return noise-augmented variants
+  return_dialect: true     # return dialectal variants
+
+inference:
+  trust_threshold: null   # null = auto-calibrate on dev set
+  min_coverage: 0.80
+  abstain_label: -1
+
+evaluation:
+  ece_bins: 15
+  ti_weights: [0.333, 0.333, 0.334]
+  bertscore_threshold: 0.9
+  bertscore_model: "microsoft/deberta-xlarge-mnli"
+  bootstrap_samples: 10000
+  bootstrap_seed: 0
+
+hardware:
+  num_gpus: 1
+  device: cuda
+  distributed_strategy: null   # null | 'ddp' | 'fsdp'
+
+logging:
+  wandb_project: trail-nlp
+  wandb_entity: null            # set to your W&B username/org
+  log_every_n_steps: 50
+  save_top_k: 2
+  save_dir: outputs/checkpoints
+  results_dir: outputs/results
+
+seed: 42
+
+hydra:
+  run:
+    dir: outputs/logs/${now:%Y-%m-%d_%H-%M-%S}_${hydra.job.name}

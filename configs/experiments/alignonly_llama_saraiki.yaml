@@ -1,0 +1,16 @@
+# Align-only baseline — LLaMA-7B LoRA — Saraiki  (Table 1, row 5)
+defaults:
+  - base/llama7b_lora
+  - _self_
+
+experiment_name: alignonly_llama_saraiki
+
+data:
+  language: saraiki
+  task: all
+
+loss:
+  lambda_task: 1.0
+  lambda_align: 1.0
+  lambda_calib: 0.0
+  lambda_ent: 0.0

@@ -1,0 +1,16 @@
+# Align-only baseline — XLM-R — Saraiki  (Table 1, row 2)
+defaults:
+  - base/xlmr_base
+  - _self_
+
+experiment_name: alignonly_xlmr_saraiki
+
+data:
+  language: saraiki
+  task: all
+
+loss:
+  lambda_task: 1.0
+  lambda_align: 1.0
+  lambda_calib: 0.0
+  lambda_ent: 0.0

@@ -1,0 +1,17 @@
+# No-align baseline — LLaMA-7B LoRA — Saraiki  (Table 1, row 4)
+defaults:
+  - base/llama7b_lora
+  - _self_
+
+experiment_name: noalign_llama_saraiki
+
+data:
+  language: saraiki
+  task: all
+  return_parallel: false
+
+loss:
+  lambda_task: 1.0
+  lambda_align: 0.0
+  lambda_calib: 0.0
+  lambda_ent: 0.0
