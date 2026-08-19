@@ -47,12 +47,14 @@ class XLMRClassifier(nn.Module):
         self.alignment_layer: int = int(cfg.get("alignment_layer", -1))
         self.pooling: str = str(cfg.get("pooling", "cls"))
         self.classifier_dropout_rate: float = float(cfg.get("classifier_dropout", 0.1))
+        self.task: str = str(cfg.get("task", "sentiment"))
 
         logger.info(
-            "Loading XLM-R from '%s' (num_labels=%d, pooling=%s).",
+            "Loading XLM-R from '%s' (num_labels=%d, pooling=%s, task=%s).",
             self.pretrained_checkpoint,
             self.num_labels,
             self.pooling,
+            self.task,
         )
 
         hf_config = AutoConfig.from_pretrained(
@@ -67,11 +69,23 @@ class XLMRClassifier(nn.Module):
         hidden_size: int = hf_config.hidden_size
 
         self.classifier_dropout = nn.Dropout(p=self.classifier_dropout_rate)
-        self.classifier = nn.Linear(hidden_size, self.num_labels)
-
-        # Initialise classifier head with small weights (Xavier uniform)
-        nn.init.xavier_uniform_(self.classifier.weight)
-        nn.init.zeros_(self.classifier.bias)
+        
+        if self.task == "sentiment":
+            self.classifier = nn.Linear(hidden_size, self.num_labels)
+            nn.init.xavier_uniform_(self.classifier.weight)
+            nn.init.zeros_(self.classifier.bias)
+        elif self.task == "qa":
+            self.classifier = nn.Linear(hidden_size, 2)
+            nn.init.xavier_uniform_(self.classifier.weight)
+            nn.init.zeros_(self.classifier.bias)
+        elif self.task == "mt":
+            self.classifier = nn.Linear(hidden_size, hf_config.vocab_size)
+            self.classifier.weight = self.encoder.embeddings.word_embeddings.weight
+            nn.init.zeros_(self.classifier.bias)
+        else:
+            self.classifier = nn.Linear(hidden_size, self.num_labels)
+            nn.init.xavier_uniform_(self.classifier.weight)
+            nn.init.zeros_(self.classifier.bias)
 
     def forward(
         self,
@@ -101,9 +115,14 @@ class XLMRClassifier(nn.Module):
             output_hidden_states=True,
         )
 
-        pooled = self._pool(outputs, attention_mask)              # (N, d)
-        pooled = self.classifier_dropout(pooled)
-        logits = self.classifier(pooled)                          # (N, K)
+        if self.task == "sentiment":
+            pooled = self._pool(outputs, attention_mask)              # (N, d)
+            pooled = self.classifier_dropout(pooled)
+            logits = self.classifier(pooled)                          # (N, K)
+        else:
+            sequence_output = outputs.hidden_states[-1]                # (N, L, d)
+            sequence_output = self.classifier_dropout(sequence_output)
+            logits = self.classifier(sequence_output)                  # (N, L, K)
 
         if return_hidden_states:
             return logits, outputs.hidden_states

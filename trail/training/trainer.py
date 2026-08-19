@@ -7,7 +7,8 @@ from typing import Any, Optional
 import torch
 import torch.nn as nn
 from torch import Tensor
-from torch.cuda.amp import GradScaler, autocast
+from torch.cuda.amp import GradScaler
+from torch.amp import autocast
 from torch.optim import Optimizer
 from torch.optim.lr_scheduler import LRScheduler
 from torch.utils.data import DataLoader
@@ -193,12 +194,16 @@ class TrailTrainer:
             par_mask: Tensor = batch["parallel_en_attention_mask"]
             src_repr = self.model.get_representation(input_ids, attention_mask)
             tgt_repr = self.model.get_representation(par_ids, par_mask)
+        else:
+            src_repr = None
+            tgt_repr = None
 
         return self.loss_fn(
             logits=logits,
             labels=labels,
             src_repr=src_repr,
             tgt_repr=tgt_repr,
+            end_positions=batch.get("end_positions"),
         )
 
     @torch.no_grad()
@@ -224,34 +229,102 @@ class TrailTrainer:
         all_confidences: list[Tensor] = []
         all_preds: list[Tensor] = []
         all_labels: list[Tensor] = []
+        all_tgt_preds: list[Tensor] = []
+        all_noisy_preds: list[Tensor] = []
 
-        for batch in loader:
-            batch = {
-                k: v.to(self.device) if isinstance(v, Tensor) else v
-                for k, v in batch.items()
-            }
+        orig_lambda_align = getattr(self.loss_fn, "lambda_align", 0.0)
+        if orig_lambda_align > 0.0:
+            self.loss_fn.lambda_align = 0.0
 
-            input_ids: Tensor = batch["input_ids"]
-            attention_mask: Tensor = batch["attention_mask"]
-            labels: Tensor = batch["labels"]
+        task = getattr(self.model, "task", "sentiment")
 
-            with autocast(
-                device_type="cuda",
-                dtype=self.amp_dtype,
-                enabled=self.amp_dtype is not None,
-            ):
-                logits: Tensor = self.model(input_ids, attention_mask)
-                loss_out = self.loss_fn(logits=logits, labels=labels)
+        try:
+            for batch in loader:
+                batch = {
+                    k: v.to(self.device) if isinstance(v, Tensor) else v
+                    for k, v in batch.items()
+                }
 
-            total_loss += loss_out.total.item()
-            num_batches += 1
+                input_ids: Tensor = batch["input_ids"]
+                attention_mask: Tensor = batch["attention_mask"]
+                labels: Tensor = batch["labels"]
 
-            if return_predictions:
-                probs = torch.softmax(logits.float(), dim=-1)
-                confs, preds = probs.max(dim=-1)
-                all_confidences.append(confs.cpu())
-                all_preds.append(preds.cpu())
-                all_labels.append(labels.cpu())
+                with autocast(
+                    device_type="cuda",
+                    dtype=self.amp_dtype,
+                    enabled=self.amp_dtype is not None,
+                ):
+                    logits: Tensor = self.model(input_ids, attention_mask)
+                    loss_out = self.loss_fn(logits=logits, labels=labels)
+
+                    # Compute predictions for parallel English if present
+                    par_ids = batch.get("parallel_en_input_ids")
+                    if par_ids is not None:
+                        par_mask = batch["parallel_en_attention_mask"]
+                        par_logits = self.model(par_ids, par_mask)
+                    else:
+                        par_logits = None
+
+                    # Compute predictions for noisy inputs if present
+                    noisy_ids = batch.get("noisy_input_ids")
+                    if noisy_ids is not None:
+                        noisy_mask = batch["noisy_attention_mask"]
+                        noisy_logits = self.model(noisy_ids, noisy_mask)
+                    else:
+                        noisy_logits = None
+
+                total_loss += loss_out.total.item()
+                num_batches += 1
+
+                if return_predictions:
+                    if task == "sentiment":
+                        probs = torch.softmax(logits.float(), dim=-1)
+                        confs, preds = probs.max(dim=-1)
+                        all_confidences.append(confs.cpu())
+                        all_preds.append(preds.cpu())
+                        all_labels.append(labels.cpu())
+
+                        if par_logits is not None:
+                            all_tgt_preds.append(par_logits.argmax(dim=-1).cpu())
+                        if noisy_logits is not None:
+                            all_noisy_preds.append(noisy_logits.argmax(dim=-1).cpu())
+
+                    elif task == "qa":
+                        logits_start = logits[:, :, 0]
+                        probs = torch.softmax(logits_start.float(), dim=-1)
+                        confs, preds = probs.max(dim=-1)
+                        all_confidences.append(confs.cpu())
+                        all_preds.append(preds.cpu())
+                        all_labels.append(labels.cpu())
+
+                        if par_logits is not None:
+                            all_tgt_preds.append(par_logits[:, :, 0].argmax(dim=-1).cpu())
+                        if noisy_logits is not None:
+                            all_noisy_preds.append(noisy_logits[:, :, 0].argmax(dim=-1).cpu())
+
+                    elif task == "mt":
+                        active = (attention_mask == 1)
+                        flat_logits = logits[active]
+                        flat_labels = labels[active]
+                        probs = torch.softmax(flat_logits.float(), dim=-1)
+                        confs, preds = probs.max(dim=-1)
+                        all_confidences.append(confs.cpu())
+                        all_preds.append(preds.cpu())
+                        all_labels.append(flat_labels.cpu())
+
+                        if noisy_logits is not None:
+                            noisy_active = (batch["noisy_attention_mask"] == 1)
+                            noisy_preds = noisy_logits[noisy_active].argmax(dim=-1)
+                            if len(noisy_preds) < len(preds):
+                                pad_len = len(preds) - len(noisy_preds)
+                                noisy_preds = torch.cat([noisy_preds, torch.zeros(pad_len, dtype=torch.long, device=noisy_preds.device)])
+                            elif len(noisy_preds) > len(preds):
+                                noisy_preds = noisy_preds[:len(preds)]
+                            all_noisy_preds.append(noisy_preds.cpu())
+
+        finally:
+            if orig_lambda_align > 0.0:
+                self.loss_fn.lambda_align = orig_lambda_align
 
         result: dict[str, Any] = {
             "val_loss": total_loss / max(num_batches, 1),
@@ -265,5 +338,10 @@ class TrailTrainer:
             result["predictions"] = predictions
             result["labels"] = labels_np
             result["correctness"] = (predictions == labels_np).astype(float)
+
+            if all_tgt_preds:
+                result["tgt_predictions"] = torch.cat(all_tgt_preds).numpy()
+            if all_noisy_preds:
+                result["noisy_predictions"] = torch.cat(all_noisy_preds).numpy()
 
         return result

@@ -83,6 +83,7 @@ def predict_file(
         "alignment_layer": -1,
         "pooling": "cls",
         "classifier_dropout": 0.1,
+        "task": task,
     })
     model = build_model(model_cfg)
 

@@ -108,7 +108,8 @@ def main(cfg: DictConfig) -> None:
     train_loader = build_dataloader(cfg, tokenizer, split="train")
     dev_loader = build_dataloader(cfg, tokenizer, split="dev", shuffle=False)
 
-    model = build_model(cfg)
+    cfg.model.task = cfg.data.task
+    model = build_model(cfg.model)
     loss_fn = build_loss(cfg.loss)
 
     num_training_steps = (
@@ -168,13 +169,21 @@ def main(cfg: DictConfig) -> None:
 
         # Validate
         val_output = trainer.validate(dev_loader, return_predictions=True)
+        
+        tgt_preds = val_output.get("tgt_predictions")
+        noisy_preds = val_output.get("noisy_predictions")
+        
+        tgt_preds_list = tgt_preds.tolist() if tgt_preds is not None else val_output["predictions"].tolist()
+        noisy_preds_list = noisy_preds.tolist() if noisy_preds is not None else val_output["predictions"].tolist()
+        
         ti_result = ti_metric.from_predictions(
             confidences=val_output["confidences"],
             correctness=val_output["correctness"],
             src_preds=val_output["predictions"].tolist(),
-            tgt_preds=val_output["predictions"].tolist(),  # placeholder: use parallel preds
+            tgt_preds=tgt_preds_list,
             clean_preds=val_output["predictions"].tolist(),
-            noisy_preds=val_output["predictions"].tolist(),
+            noisy_preds=noisy_preds_list,
+            task_type="generation" if cfg.data.task == "mt" else "classification"
         )
 
         accuracy = float((val_output["predictions"] == val_output["labels"]).mean()) * 100.0

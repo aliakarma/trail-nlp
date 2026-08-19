@@ -51,14 +51,16 @@ class LlamaLoraClassifier(nn.Module):
         self.lora_r: int = int(cfg.get("lora_r", 16))
         self.lora_alpha: int = int(cfg.get("lora_alpha", 16))
         self.lora_dropout: float = float(cfg.get("lora_dropout", 0.05))
+        self.task: str = str(cfg.get("task", "sentiment"))
         target_modules_raw = cfg.get("lora_target_modules", DEFAULT_LORA_TARGET_MODULES)
         self.lora_target_modules: list[str] = list(target_modules_raw)
 
         logger.info(
-            "Loading LLaMA from '%s' with LoRA (r=%d, α=%d).",
+            "Loading LLaMA from '%s' with LoRA (r=%d, α=%d, task=%s).",
             self.pretrained_checkpoint,
             self.lora_r,
             self.lora_alpha,
+            self.task,
         )
 
         try:
@@ -91,9 +93,16 @@ class LlamaLoraClassifier(nn.Module):
 
         hidden_size: int = hf_config.hidden_size
         self.classifier_dropout = nn.Dropout(p=0.1)
-        self.classifier = nn.Linear(hidden_size, self.num_labels)
-        nn.init.xavier_uniform_(self.classifier.weight)
-        nn.init.zeros_(self.classifier.bias)
+        
+        if self.task == "sentiment":
+            self.classifier = nn.Linear(hidden_size, self.num_labels)
+            nn.init.xavier_uniform_(self.classifier.weight)
+            nn.init.zeros_(self.classifier.bias)
+        elif self.task == "qa":
+            self.classifier = nn.Linear(hidden_size, 2)
+            nn.init.xavier_uniform_(self.classifier.weight)
+            nn.init.zeros_(self.classifier.bias)
+        # MT does not need self.classifier as it uses the causal language modeling head directly
 
     def forward(
         self,
@@ -102,7 +111,7 @@ class LlamaLoraClassifier(nn.Module):
         labels: Optional[Tensor] = None,
         return_hidden_states: bool = False,
     ) -> Tensor:
-        """Encode inputs and produce classification logits.
+        """Encode inputs and produce task-specific outputs.
 
         Args:
             input_ids:           ``(N, L)`` token IDs.
@@ -120,9 +129,16 @@ class LlamaLoraClassifier(nn.Module):
         )
         hidden_states = outputs.hidden_states    # tuple of (N, L, d) tensors
 
-        pooled = self._mean_pool(hidden_states[-1], attention_mask)   # (N, d)
-        pooled = self.classifier_dropout(pooled)
-        logits = self.classifier(pooled)                              # (N, K)
+        if self.task == "mt":
+            logits = outputs.logits
+        elif self.task == "sentiment":
+            pooled = self._mean_pool(hidden_states[-1], attention_mask)   # (N, d)
+            pooled = self.classifier_dropout(pooled)
+            logits = self.classifier(pooled)                              # (N, K)
+        else: # qa
+            sequence_output = hidden_states[-1]                           # (N, L, d)
+            sequence_output = self.classifier_dropout(sequence_output)
+            logits = self.classifier(sequence_output)                     # (N, L, 2)
 
         if return_hidden_states:
             return logits, hidden_states

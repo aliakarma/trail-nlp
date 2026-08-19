@@ -119,33 +119,81 @@ class TrailLoss(nn.Module):
         labels: Tensor,
         src_repr: Optional[Tensor] = None,
         tgt_repr: Optional[Tensor] = None,
+        end_positions: Optional[Tensor] = None,
     ) -> TrailLossOutput:
         """Compute the TRAIL composite loss.
 
         Args:
-            logits:   ``(N, K)`` unnormalised model output logits for
-                      source-language inputs.
-            labels:   ``(N,)`` integer ground-truth class labels.
-            src_repr: ``(M, d)`` encoder representations of source-language
-                      parallel inputs. Required when ``lambda_align > 0``.
-                      May be ``None`` if alignment is disabled.
-            tgt_repr: ``(M, d)`` encoder representations of parallel English
-                      inputs. Required when ``lambda_align > 0``.
+            logits:   Model output logits for source-language inputs.
+            labels:   Integer ground-truth labels.
+            src_repr: Encoder representations of source parallel inputs.
+            tgt_repr: Encoder representations of target parallel inputs.
+            end_positions: Extractive QA end span indices (optional).
 
         Returns:
-            :class:`TrailLossOutput` with ``total``, ``task``, ``align``,
-            ``calib``, and ``ent`` scalar tensors.
-
-        Raises:
-            ValueError: If ``lambda_align > 0`` but ``src_repr`` or
-                ``tgt_repr`` is ``None``.
+            :class:`TrailLossOutput` with total, task, align, calib, and ent terms.
         """
         device = logits.device
 
-        # ── Task loss ─────────────────────────────────────────────────────
-        l_task = F.cross_entropy(
-            logits, labels, label_smoothing=self.label_smoothing
-        )
+        # ── Task loss, Calibration, and Entropy calculation based on task head shape ──
+        if end_positions is not None:
+            # QA: logits shape is (N, L, 2), labels is start_positions, end_positions is end_positions
+            start_logits = logits[:, :, 0]
+            end_logits = logits[:, :, 1]
+            
+            l_task = (
+                F.cross_entropy(start_logits, labels, label_smoothing=self.label_smoothing)
+                + F.cross_entropy(end_logits, end_positions, label_smoothing=self.label_smoothing)
+            ) / 2.0
+            
+            if self.lambda_calib > 0.0:
+                l_calib = self._calib_loss(start_logits, labels)
+            else:
+                l_calib = torch.tensor(0.0, device=device, requires_grad=False)
+                
+            if self.lambda_ent > 0.0:
+                l_ent = (self._ent_loss(start_logits) + self._ent_loss(end_logits)) / 2.0
+            else:
+                l_ent = torch.tensor(0.0, device=device, requires_grad=False)
+
+        elif logits.dim() == 3:
+            # MT: logits shape is (N, L, V), labels is target sequence shape (N, L)
+            mask = (labels != 0) & (labels != -100)
+            if mask.any():
+                flat_logits = logits[mask]
+                flat_labels = labels[mask]
+                
+                l_task = F.cross_entropy(flat_logits, flat_labels, label_smoothing=self.label_smoothing)
+                
+                if self.lambda_calib > 0.0:
+                    l_calib = self._calib_loss(flat_logits, flat_labels)
+                else:
+                    l_calib = torch.tensor(0.0, device=device, requires_grad=False)
+                    
+                if self.lambda_ent > 0.0:
+                    l_ent = self._ent_loss(flat_logits)
+                else:
+                    l_ent = torch.tensor(0.0, device=device, requires_grad=False)
+            else:
+                l_task = torch.tensor(0.0, device=device, requires_grad=True)
+                l_calib = torch.tensor(0.0, device=device, requires_grad=False)
+                l_ent = torch.tensor(0.0, device=device, requires_grad=False)
+
+        else:
+            # Classification: Sentiment
+            l_task = F.cross_entropy(
+                logits, labels, label_smoothing=self.label_smoothing
+            )
+            
+            if self.lambda_calib > 0.0:
+                l_calib = self._calib_loss(logits, labels)
+            else:
+                l_calib = torch.tensor(0.0, device=device, requires_grad=False)
+                
+            if self.lambda_ent > 0.0:
+                l_ent = self._ent_loss(logits)
+            else:
+                l_ent = torch.tensor(0.0, device=device, requires_grad=False)
 
         # ── Alignment loss ────────────────────────────────────────────────
         if self.lambda_align > 0.0:
@@ -156,18 +204,6 @@ class TrailLoss(nn.Module):
             l_align = self._align_loss(src_repr, tgt_repr)
         else:
             l_align = torch.tensor(0.0, device=device, requires_grad=False)
-
-        # ── Calibration loss ──────────────────────────────────────────────
-        if self.lambda_calib > 0.0:
-            l_calib = self._calib_loss(logits, labels)
-        else:
-            l_calib = torch.tensor(0.0, device=device, requires_grad=False)
-
-        # ── Entropy regulariser ───────────────────────────────────────────
-        if self.lambda_ent > 0.0:
-            l_ent = self._ent_loss(logits)
-        else:
-            l_ent = torch.tensor(0.0, device=device, requires_grad=False)
 
         # ── Weighted combination ──────────────────────────────────────────
         total = (

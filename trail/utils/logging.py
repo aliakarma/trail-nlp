@@ -36,8 +36,9 @@ def get_logger(name: str, level: Optional[int] = None) -> logging.Logger:
     logger.setLevel(level or _DEFAULT_LEVEL)
 
     if not logger.handlers:
+        from rich.console import Console
         handler = RichHandler(
-            stream=sys.stderr,
+            console=Console(stderr=True),
             rich_tracebacks=True,
             show_path=False,
             markup=True,

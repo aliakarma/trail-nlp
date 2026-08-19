@@ -1,0 +1,263 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chow(1957)]{Chow1957}
+Chi-Keung Chow.
+\newblock An optimum character recognition system using decision functions.
+\newblock \emph{IRE Transactions on Electronic Computers}, 6\penalty0
+  (4):\penalty0 247--254, 1957.
+\newblock \doi{10.1109/TEC.1957.5221603}.
+
+\bibitem[Clark et~al.(2020)Clark, Choi, Collins, Garrette, Kwiatkowski,
+  Nikolaev, and Palomaki]{Clark2020}
+Jonathan~H. Clark, Eunsol Choi, Michael Collins, Dan Garrette, Tom Kwiatkowski,
+  Vitaly Nikolaev, and Jennimaria Palomaki.
+\newblock {TyDi QA}: A benchmark for information-seeking question answering in
+  typologically diverse languages.
+\newblock In \emph{Transactions of the Association for Computational
+  Linguistics (TACL)}, volume~8, pages 454--470, 2020.
+\newblock \doi{10.1162/tacl_a_00317}.
+\newblock URL \url{https://aclanthology.org/2020.tacl-1.30}.
+
+\bibitem[Conneau and Lample(2019)]{Conneau2019}
+Alexis Conneau and Guillaume Lample.
+\newblock Cross-lingual language model pretraining.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~32, 2019.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2019/hash/c04c19c2c2474dbf5f7ac4372c5b9af1-Abstract.html}.
+
+\bibitem[Conneau et~al.(2020)Conneau, Khandelwal, Goyal, Chaudhary, Wenzek,
+  Guzm{\'a}n, Grave, Ott, Zettlemoyer, and Stoyanov]{Conneau2020}
+Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav Chaudhary, Guillaume
+  Wenzek, Francisco Guzm{\'a}n, {\'E}douard Grave, Myle Ott, Luke Zettlemoyer,
+  and Veselin Stoyanov.
+\newblock Unsupervised cross-lingual representation learning at scale.
+\newblock In \emph{Proceedings of the Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, pages 8440--8451, 2020.
+\newblock \doi{10.18653/v1/2020.acl-main.747}.
+\newblock URL \url{https://aclanthology.org/2020.acl-main.747}.
+
+\bibitem[El-Yaniv and Wiener(2010)]{ElYaniv2010}
+Ran El-Yaniv and Yair Wiener.
+\newblock On the foundations of noise-free selective classification.
+\newblock \emph{Journal of Machine Learning Research}, 11:\penalty0 1605--1641,
+  2010.
+\newblock URL \url{https://jmlr.org/papers/v11/el-yaniv10a.html}.
+
+\bibitem[Fisch et~al.(2022)Fisch, Jaakkola, and Barzilay]{Fisch2022}
+Adam Fisch, Tommi Jaakkola, and Regina Barzilay.
+\newblock Calibrated selective classification.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~35, 2022.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/d9fea4ca8b71f48c9c91e6da30b6f9db-Abstract-Conference.html}.
+
+\bibitem[Geifman and El-Yaniv(2017)]{Geifman2017}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~30, 2017.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{Guo2017}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages
+  1321--1330, 2017.
+\newblock URL \url{https://proceedings.mlr.press/v70/guo17a.html}.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{Hu2021}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock \emph{arXiv preprint arXiv:2106.09685}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[Hu et~al.(2020)Hu, Ruder, Siddhant, Neubig, Firat, and
+  Johnson]{Hu2020}
+Junjie Hu, Sebastian Ruder, Aditya Siddhant, Graham Neubig, Orhan Firat, and
+  Melvin Johnson.
+\newblock {XTREME}: A massively multilingual multi-task benchmark for
+  evaluating cross-lingual generalization.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages
+  4411--4421, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/hu20b.html}.
+
+\bibitem[Huang et~al.(2025)Huang, Feng, Ma, Fan, Feng, Gu, Ye, Zhao, Zhong,
+  Wang, Wu, Hu, Kong, Xiao, Liu, and Qin]{Huang2025}
+Lei Huang, Xiaocheng Feng, Weitao Ma, Yuchun Fan, Xiachong Feng, Yang Gu,
+  Yudong Ye, Lei Zhao, Weihong Zhong, Bing Wang, Dongling Wu, Guoping Hu,
+  Lingpeng Kong, Tong Xiao, Ting Liu, and Bing Qin.
+\newblock Alleviating hallucinations from knowledge misalignment in large
+  language models via selective abstention learning.
+\newblock In \emph{Proceedings of the Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, 2025.
+\newblock To appear.
+
+\bibitem[Jiang et~al.(2021)Jiang, Araki, Ding, and Neubig]{Jiang2021}
+Zhengbao Jiang, Jun Araki, Haibo Ding, and Graham Neubig.
+\newblock How can we know when language models know? on the calibration of
+  language models for question answering.
+\newblock \emph{Transactions of the Association for Computational Linguistics
+  (TACL)}, 9:\penalty0 962--977, 2021.
+\newblock \doi{10.1162/tacl_a_00407}.
+\newblock URL \url{https://aclanthology.org/2021.tacl-1.57}.
+
+\bibitem[Joshi et~al.(2020)Joshi, Santy, Budhiraja, Bali, and
+  Choudhury]{Joshi2020}
+Pratik Joshi, Sebastin Santy, Amar Budhiraja, Kalika Bali, and Monojit
+  Choudhury.
+\newblock The state and fate of linguistic diversity and inclusion in the {NLP}
+  world.
+\newblock In \emph{Proceedings of the Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, pages 6282--6293, 2020.
+\newblock \doi{10.18653/v1/2020.acl-main.560}.
+\newblock URL \url{https://aclanthology.org/2020.acl-main.560}.
+
+\bibitem[Kadavath et~al.(2022)Kadavath, Conerly, Askell, Henighan, Drain,
+  Perez, Schiefer, Ndousse, Nova, Amodei, et~al.]{Kadavath2022}
+Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan
+  Perez, Nicholas Schiefer, Kamal Ndousse, Nova Nova, Danny Amodei, et~al.
+\newblock Language models (mostly) know what they know.
+\newblock \emph{arXiv preprint arXiv:2207.05221}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2207.05221}.
+
+\bibitem[Kulshreshtha et~al.(2020)Kulshreshtha, Redondo~Garcia, and
+  Chang]{Kulshreshtha2020}
+Shyam Kulshreshtha, Jose~Luis Redondo~Garcia, and Ching-Yun Chang.
+\newblock Cross-lingual alignment methods for multilingual {BERT}: A
+  comparative study.
+\newblock In \emph{Findings of the Association for Computational Linguistics
+  (EMNLP)}, pages 933--942, 2020.
+\newblock \doi{10.18653/v1/2020.findings-emnlp.83}.
+\newblock URL \url{https://aclanthology.org/2020.findings-emnlp.83}.
+
+\bibitem[Kumar et~al.(2018)Kumar, Sarawagi, and Jain]{Kumar2018}
+Aviral Kumar, Sunita Sarawagi, and Ujjwal Jain.
+\newblock Trainable calibration measures for neural networks from kernel mean
+  embeddings.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages
+  2805--2814, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/kumar18a.html}.
+
+\bibitem[Landis and Koch(1977)]{Landis1977}
+J.~Richard Landis and Gary~G. Koch.
+\newblock The measurement of observer agreement for categorical data.
+\newblock \emph{Biometrics}, 33\penalty0 (1):\penalty0 159--174, 1977.
+\newblock \doi{10.2307/2529310}.
+\newblock URL \url{https://doi.org/10.2307/2529310}.
+
+\bibitem[Lin et~al.(2022)Lin, Hilton, and Evans]{Lin2022}
+Stephanie Lin, Jacob Hilton, and Owain Evans.
+\newblock Teaching models to express their uncertainty in words.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2022.
+\newblock URL \url{https://openreview.net/forum?id=8s8K2UZGTZ}.
+
+\bibitem[Loshchilov and Hutter(2019)]{Loshchilov2019}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+\newblock URL \url{https://openreview.net/forum?id=Bkg6RiCqY7}.
+
+\bibitem[{Mozilla Data Collective}(2026)]{SaraikiData}
+{Mozilla Data Collective}.
+\newblock Saraiki--{E}nglish parallel corpus, 2026.
+\newblock URL \url{https://commonvoice.mozilla.org}.
+\newblock Accessed March 2026.
+
+\bibitem[M{\"u}ller et~al.(2019)M{\"u}ller, Kornblith, and Hinton]{Mueller2019}
+Rafael M{\"u}ller, Simon Kornblith, and Geoffrey Hinton.
+\newblock When does label smoothing help?
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~32, 2019.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2019/hash/f1748d6b0fd9d439f71450117eba2725-Abstract.html}.
+
+\bibitem[Niculescu-Mizil and Caruana(2005)]{Niculescu2005}
+Alexandru Niculescu-Mizil and Rich Caruana.
+\newblock Predicting good probabilities with supervised learning.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages
+  625--632, 2005.
+\newblock \doi{10.1145/1102351.1102430}.
+\newblock URL \url{https://dl.acm.org/doi/10.1145/1102351.1102430}.
+
+\bibitem[Ouyang et~al.(2022)Ouyang, Wu, Jiang, Almeida, Wainwright, Mishkin,
+  Zhang, Agarwal, Slama, Ray, et~al.]{Ouyang2022}
+Long Ouyang, Jeffrey Wu, Xu~Jiang, Diogo Almeida, Carroll Wainwright, Pamela
+  Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et~al.
+\newblock Training language models to follow instructions with human feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~35, 2022.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html}.
+
+\bibitem[Ovadia et~al.(2019)Ovadia, Fertig, Ren, Nado, Sculley, Nowozin,
+  Dillon, Lakshminarayanan, and Snoek]{Ovadia2019}
+Yaniv Ovadia, Emily Fertig, Jie Ren, Zachary Nado, D.~Sculley, Sebastian
+  Nowozin, Joshua~V. Dillon, Balaji Lakshminarayanan, and Jasper Snoek.
+\newblock Can you trust your model's uncertainty? {E}valuating predictive
+  uncertainty under dataset shift.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~32, 2019.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html}.
+
+\bibitem[Pires et~al.(2019)Pires, Schlinger, and Garrette]{Pires2019}
+Telmo Pires, Eva Schlinger, and Dan Garrette.
+\newblock How multilingual is multilingual {BERT}?
+\newblock In \emph{Proceedings of the Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, pages 4996--5001, 2019.
+\newblock \doi{10.18653/v1/P19-1493}.
+\newblock URL \url{https://aclanthology.org/P19-1493}.
+
+\bibitem[Rajpurkar et~al.(2018)Rajpurkar, Jia, and Liang]{Rajpurkar2018}
+Pranav Rajpurkar, Robin Jia, and Percy Liang.
+\newblock Know what you don't know: Unanswerable questions for {SQuAD}.
+\newblock In \emph{Proceedings of the Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, pages 784--789, 2018.
+\newblock \doi{10.18653/v1/P18-2124}.
+\newblock URL \url{https://aclanthology.org/P18-2124}.
+
+\bibitem[Touvron et~al.(2023)Touvron, Lavril, Izacard, Martinet, Lachaux,
+  Lacroix, Rozi{\`e}re, Goyal, Hambro, Azhar, et~al.]{Touvron2023}
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne
+  Lachaux, Timoth{\'e}e Lacroix, Baptiste Rozi{\`e}re, Naman Goyal, Eric
+  Hambro, Faisal Azhar, et~al.
+\newblock {LLaMA}: Open and efficient foundation language models.
+\newblock \emph{arXiv preprint arXiv:2302.13971}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.13971}.
+
+\bibitem[Xiao et~al.(2025)Xiao, Hou, Wang, Jin, Long, Su, and Shen]{Xiao2025}
+Jinglong Xiao, Bo~Hou, Zhaoyang Wang, Ren Jin, Qian Long, Weijie~J. Su, and
+  Li~Shen.
+\newblock Restoring calibration for aligned large language models: A
+  calibration-aware fine-tuning approach.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock To appear.
+
+\bibitem[Zadrozny and Elkan(2002)]{Zadrozny2002}
+Bianca Zadrozny and Charles Elkan.
+\newblock Transforming classifier scores into accurate multiclass probability
+  estimates.
+\newblock In \emph{ACM SIGKDD International Conference on Knowledge Discovery
+  and Data Mining}, pages 694--699, 2002.
+\newblock \doi{10.1145/775047.775151}.
+\newblock URL \url{https://dl.acm.org/doi/10.1145/775047.775151}.
+
+\bibitem[Zhang et~al.(2020)Zhang, Kishore, Wu, Weinberger, and
+  Artzi]{Zhang2020}
+Tianyi Zhang, Varsha Kishore, Felix Wu, Kilian~Q. Weinberger, and Yoav Artzi.
+\newblock {BERTScore}: Evaluating text generation with {BERT}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+\newblock URL \url{https://openreview.net/forum?id=SkeHuCVFDr}.
+
+\end{thebibliography}

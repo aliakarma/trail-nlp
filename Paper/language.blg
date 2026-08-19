@@ -1,0 +1,51 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: language.aux
+The style file: plainnat.bst
+Database file #1: references.bib
+I was expecting a `{' or a `('---line 6 of file references.bib
+ : % --- Corrected to @article: 
+ :                              Chow 1957 appeared in a journal ---
+I'm skipping whatever remains of this entry
+You've used 30 entries,
+            2773 wiz_defined-function locations,
+            803 strings with 12635 characters,
+and the built_in function-call counts, 19241 in all, are:
+= -- 1671
+> -- 1442
+< -- 27
++ -- 483
+- -- 453
+* -- 1634
+:= -- 2925
+add.period$ -- 130
+call.type$ -- 30
+change.case$ -- 238
+chr.to.int$ -- 30
+cite$ -- 60
+duplicate$ -- 786
+empty$ -- 1335
+format.name$ -- 497
+if$ -- 4065
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 29
+newline$ -- 198
+num.names$ -- 120
+pop$ -- 500
+preamble$ -- 1
+purify$ -- 208
+quote$ -- 0
+skip$ -- 694
+stack$ -- 0
+substring$ -- 566
+swap$ -- 169
+text.length$ -- 18
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 330
+warning$ -- 0
+while$ -- 131
+width$ -- 0
+write$ -- 469
+(There was 1 error message)

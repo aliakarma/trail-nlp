@@ -171,14 +171,14 @@ def perfect_calibration_inputs() -> tuple[Tensor, Tensor]:
     correct_flags[120:156] = 1# 36/40 = 0.90 correct in fourth band
     correct_flags[160:198] = 1# 38/40 = 0.95 correct in fifth band
 
-    # Convert to logits: high conf → logit 3.0 for predicted class
+    # Convert to logits: confidence of predicted class (class 0) matches P exactly
     logits = torch.zeros(n, NUM_CLASSES)
     for i in range(n):
-        pred_class = 0
-        logits[i, pred_class] = 3.0   # high confidence on class 0
-        logits[i, 1] = -1.0
-        logits[i, 2] = -1.0
-    labels = correct_flags   # label matches prediction when correct=1
+        P = confs[i]
+        logits[i, 0] = torch.log(P)
+        logits[i, 1] = torch.log((1.0 - P) / 2.0)
+        logits[i, 2] = torch.log((1.0 - P) / 2.0)
+    labels = 1 - correct_flags   # label 0 (correct prediction) when correct_flags=1
 
     return logits, labels
 
